@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "callcue",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    // Public values. Secrets (keys) are added with `npx wrangler secret put NAME`, never here.
+    "SUPABASE_URL": "https://aqutwufipwzaxrmjpwbd.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_LP0_C7q6pnGtmDJ49sJh0w_4RgCiCjy",
+    "ANSWER_PROVIDER": "groq",
+    "GROQ_ANSWER_MODEL": "openai/gpt-oss-120b",
+    "ANTHROPIC_MODEL": "claude-haiku-5-5",
+    "WHISPER_LANGUAGE": "en",
+    "LS_STORE_ID": "YOUR-LEMON-SQUEEZY-STORE-ID",
+    "LS_VARIANT_SINGLE": "YOUR-SINGLE-INTERVIEW-VARIANT-ID",
+    "LS_ALLOW_TEST_MODE": "true",
+    // Where the Windows installer is hosted, for example a GitHub Releases link ending in .exe.
+    "DESKTOP_DOWNLOAD_URL": "",
+    // Where the Mac installer (.dmg) is hosted.
+    "DESKTOP_DOWNLOAD_URL_MAC": ""
+  }
+}

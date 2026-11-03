@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing with `npm run dev`. Never commit .dev.vars.
+SUPABASE_SERVICE_KEY=
+GROQ_API_KEY=
+ANTHROPIC_API_KEY=
+LS_API_KEY=
+LS_WEBHOOK_SECRET=

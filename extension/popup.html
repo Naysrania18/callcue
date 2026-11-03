@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CallCue</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <h1>CallCue</h1>
+  </header>
+
+  <main>
+    <section data-view="loading">
+      <p class="muted">Loading…</p>
+    </section>
+
+    <section data-view="signin" hidden>
+      <p>Connect your CallCue account to get answers on your calls.</p>
+      <button class="btn" id="signIn" type="button">Sign in</button>
+    </section>
+
+    <section data-view="ready" hidden>
+      <div class="balance">
+        <span class="count" id="count">0</span>
+        <div>
+          <strong id="balanceTitle"></strong>
+          <span class="muted" id="balanceText"></span>
+        </div>
+      </div>
+      <button class="btn btn-mint" id="start" type="button">Start on this call</button>
+      <p class="hint" id="hint" hidden>Open your Google Meet or Teams call, then click the CallCue icon again.</p>
+      <button class="btn btn-plain" id="buy" type="button">Buy sessions</button>
+    </section>
+
+    <section data-view="live" hidden>
+      <div class="live">
+        <span class="dot"></span>
+        <strong>Listening to your call</strong>
+      </div>
+      <p class="muted">Answers show in the window on your call tab. You can drag and resize it.</p>
+      <button class="btn btn-danger" id="stop" type="button">End session</button>
+    </section>
+
+    <p class="message" id="message" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <footer>
+    <span class="muted" id="email"></span>
+    <button class="link" id="signOut" type="button" hidden>Sign out</button>
+  </footer>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

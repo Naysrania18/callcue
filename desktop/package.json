@@ -1,0 +1,95 @@
+{
+  "name": "callcue-desktop",
+  "version": "0.1.0",
+  "description": "CallCue overlay for Windows and macOS",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "author": "CallCue",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac --universal"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "44.9.0",
+    "electron-builder": "26.17.0"
+  },
+  "build": {
+    "appId": "app.callcue.desktop",
+    "productName": "CallCue",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json",
+      "!node_modules/@kokapuk/application-loopback/src/**",
+      "!node_modules/@kokapuk/application-loopback/binding.gyp"
+    ],
+    "extraResources": [
+      {
+        "from": "config.json",
+        "to": "config.json"
+      }
+    ],
+    "protocols": [
+      {
+        "name": "CallCue",
+        "schemes": [
+          "callcue"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "artifactName": "CallCue-Setup-${version}.exe",
+      "oneClick": true,
+      "perMachine": false
+    },
+    "npmRebuild": false,
+    "asarUnpack": [
+      "node_modules/@kokapuk/application-loopback/build/Release/*.node"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "CallCue-${version}-mac.${ext}",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSScreenCaptureUsageDescription": "CallCue listens to your computer's sound so it can suggest replies during your call. It never records video."
+      }
+    },
+    "dmg": {
+      "title": "CallCue ${version}"
+    }
+  },
+  "optionalDependencies": {
+    "@kokapuk/application-loopback": "1.0.2"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CallCue</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="renderer.js"></script>
+</head>
+<body>
+  <div class="panel" id="panel">
+    <header class="bar">
+      <img class="logo" src="logo.svg" alt="">
+      <span class="brand">CallCue</span>
+      <span class="spacer"></span>
+      <button type="button" class="tool" id="smaller" aria-label="Smaller text">A−</button>
+      <button type="button" class="tool" id="larger" aria-label="Larger text">A+</button>
+      <button type="button" class="tool" id="minimize" aria-label="Minimize">–</button>
+      <button type="button" class="tool" id="close" aria-label="Close">✕</button>
+    </header>
+
+    <section class="screen" data-screen="loading">
+      <p class="muted">Loading…</p>
+    </section>
+
+    <section class="screen" data-screen="signedout" hidden>
+      <h1>Live help in your meetings</h1>
+      <p class="muted">Sign in once. CallCue then listens to your computer's sound and suggests replies.</p>
+      <p class="notice" id="signedOutNotice" hidden></p>
+      <button type="button" class="btn" id="signIn">Sign in</button>
+    </section>
+
+    <section class="screen" data-screen="ready" hidden>
+      <div class="ready-head">
+        <span class="email" id="email"></span>
+        <span class="balance" id="balance"></span>
+      </div>
+      <fieldset class="mode-choice">
+        <legend class="sr-only">Session type</legend>
+        <label class="mode-option"><input type="radio" name="mode" value="meeting" checked><span>Meeting</span></label>
+        <label class="mode-option"><input type="radio" name="mode" value="interview"><span>Interview</span></label>
+      </fieldset>
+      <label class="field">
+        <span>Listen to</span>
+        <select id="source"></select>
+      </label>
+      <p class="muted small" id="sourceHint" hidden>Open Chrome or Edge with your meeting, then reopen this window to pick it. Until then, the whole computer's sound is used.</p>
+      <p class="notice" id="readyNotice" hidden></p>
+      <button type="button" class="link" id="editProfile">Edit About you and Meeting context</button>
+      <div class="actions">
+        <button type="button" class="btn" id="start">Start session</button>
+        <button type="button" class="btn btn-plain" id="buy">Buy sessions</button>
+      </div>
+      <button type="button" class="link" id="signOut">Sign out</button>
+    </section>
+
+    <section class="screen" data-screen="profile" hidden>
+      <h1>Tell CallCue about you</h1>
+      <label class="field">
+        <span>About you</span>
+        <textarea id="aboutInput" maxlength="20000" placeholder="Paste your CV, or write your role, experience and projects…"></textarea>
+      </label>
+      <label class="field">
+        <span>Meeting context</span>
+        <textarea id="contextInput" maxlength="20000" placeholder="Paste the job description, or write the agenda, project or client…"></textarea>
+      </label>
+      <p class="muted">Both are optional, but answers fit you much better with them.</p>
+      <p class="notice" id="profileNotice" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn" id="saveProfile">Save and continue</button>
+        <button type="button" class="btn btn-plain" id="skipProfile">Skip</button>
+      </div>
+    </section>
+
+    <section class="screen live" data-screen="live" hidden>
+      <div class="live-head">
+        <span class="dot listening" id="dot"></span>
+        <span class="status" id="status">Listening</span>
+        <span class="spacer"></span>
+        <button type="button" class="link" id="reconnect">Reconnect sound</button>
+        <span class="timer" id="timer">60:00</span>
+      </div>
+      <div class="live-body" id="liveBody" aria-live="polite">
+        <p class="empty" id="empty">Listening. Suggested replies appear here when someone finishes a question.</p>
+        <div id="current"></div>
+        <p class="error" id="liveError" hidden></p>
+        <div class="history" id="history" hidden></div>
+      </div>
+      <div class="live-foot">
+        <span class="heard" id="heard">Heard: nothing yet</span>
+        <button type="button" class="btn btn-danger btn-small" id="end">End session</button>
+      </div>
+    </section>
+
+    <div class="grip" id="grip" title="Resize"></div>
+  </div>
+</body>
+</html>

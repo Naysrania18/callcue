@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CallCue</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">
+      <img class="logo-mark" src="/favicon.svg" alt="">
+      CallCue
+    </a>
+    <button class="link-button" id="signOut" type="button" hidden>Sign out</button>
+  </header>
+
+  <main class="app-main">
+    <section data-view="loading" aria-busy="true">
+      <div class="spinner"></div>
+      <p class="center muted">Loading…</p>
+    </section>
+
+    <section data-view="login" class="stack" hidden>
+      <div class="card stack center">
+        <h1>Let's get you ready</h1>
+        <p class="muted">Sign in to try your first session free.</p>
+        <button class="btn btn-wide" id="googleSignIn" type="button">Continue with Google</button>
+        <p class="muted small">By continuing you agree to the <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy policy</a>.</p>
+      </div>
+    </section>
+
+    <section data-view="setup" hidden>
+      <div class="progress" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1">
+        <span id="setupBar"></span>
+      </div>
+
+      <div id="setupCv" class="stack">
+        <div>
+          <h2>About you</h2>
+          <p class="muted">Role, experience and projects. Optional, but answers fit you much better with it.</p>
+        </div>
+        <div>
+          <label class="sr-only" for="cvInput">About you</label>
+          <textarea id="cvInput" maxlength="20000" placeholder="Your role, experience, projects, skills…"></textarea>
+          <div class="field-meta"><span>Plain text is perfect. About one page is plenty.</span><span id="cvCount">0 / 20000</span></div>
+        </div>
+        <button class="btn btn-wide" id="cvNext" type="button">Continue</button>
+      </div>
+
+      <div id="setupJob" class="stack" hidden>
+        <div>
+          <h2>Meeting context</h2>
+          <p class="muted">Agenda, project, client or role. Optional, but it makes answers fit the meeting.</p>
+        </div>
+        <div>
+          <label class="sr-only" for="jobInput">Meeting context</label>
+          <textarea id="jobInput" maxlength="20000" placeholder="Agenda, project, client, role…"></textarea>
+          <div class="field-meta"><span></span><span id="jobCount">0 / 20000</span></div>
+        </div>
+        <div class="row">
+          <button class="btn btn-plain" id="jobBack" type="button">Back</button>
+          <button class="btn" id="jobSave" type="button">Save and continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="home" class="stack" hidden>
+      <h1 id="homeTitle">Ready when you are</h1>
+
+      <div class="card stack">
+        <div class="balance">
+          <div class="balance-count" id="balanceCount">1</div>
+          <div>
+            <h2 id="balanceTitle">Free session</h2>
+            <p id="balanceText">Up to 30 minutes, on us.</p>
+          </div>
+        </div>
+        <fieldset class="mode-choice">
+          <legend class="sr-only">Session type</legend>
+          <label class="mode-option"><input type="radio" name="mode" value="meeting" checked><span>Meeting</span></label>
+          <label class="mode-option"><input type="radio" name="mode" value="interview"><span>Interview</span></label>
+        </fieldset>
+        <button class="btn btn-mint btn-wide" id="startButton" type="button">Start session</button>
+      </div>
+
+      <div class="card stack">
+        <div>
+          <h3>Buy sessions</h3>
+          <p class="muted">Each session lasts up to 60 minutes. If it gives you no answers, you get it back.</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-plain" id="buySingle" type="button">Buy 1 for €5</button>
+          <button class="btn btn-plain" id="buyPack" type="button" hidden>Buy 3 for €12</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div>
+          <h3>Answers on top of your meeting</h3>
+          <p class="muted">Install the CallCue Chrome extension, connect it once, then click the CallCue icon on your Meet or Teams tab.</p>
+        </div>
+        <button class="btn btn-plain btn-wide" id="connectExtension" type="button">Connect extension</button>
+      </div>
+
+      <div class="card stack">
+        <div>
+          <h3>Windows app</h3>
+          <p class="muted">Works with Meet, Teams and Zoom, in the browser or as desktop apps.</p>
+        </div>
+        <a class="btn btn-plain btn-wide" href="/download.html">Download for Windows</a>
+      </div>
+
+      <div class="row">
+        <button class="link-button" id="editProfile" type="button">Edit About you and Meeting context</button>
+        <button class="link-button" id="deleteAccount" type="button">Delete account</button>
+      </div>
+    </section>
+
+    <section data-view="connect" class="stack" hidden>
+      <div>
+        <h1>Connect your call</h1>
+        <p class="muted">Join your Google Meet or Teams call in another Chrome tab first.</p>
+      </div>
+      <div class="card">
+        <ol class="connect-steps">
+          <li>Press <strong>Connect call</strong>.</li>
+          <li>In the Chrome window, choose the <strong>tab</strong> with your call.</li>
+          <li>Turn on <strong>Also share tab audio</strong>, then press <strong>Share</strong>.</li>
+        </ol>
+      </div>
+      <p class="notice" id="connectError" hidden></p>
+      <button class="btn btn-wide" id="connectButton" type="button">Connect call</button>
+      <button class="link-button" id="connectBack" type="button">Back</button>
+    </section>
+
+    <section data-view="live" class="stack" hidden>
+      <div id="panelHome">
+        <div class="cue" id="cuePanel">
+          <div class="cue-head">
+            <span class="dot listening" id="statusDot"></span>
+            <span id="statusText">Listening</span>
+            <span class="spacer"></span>
+            <span class="cue-timer" id="timer">60:00</span>
+            <button class="cue-tool" id="textSmaller" type="button" aria-label="Smaller text">A−</button>
+            <button class="cue-tool" id="textLarger" type="button" aria-label="Larger text">A+</button>
+          </div>
+          <div class="cue-body" aria-live="polite">
+            <p class="cue-empty" id="cueEmpty">Listening. Your talking points appear here when the other person finishes a question.</p>
+            <div id="cueCurrent"></div>
+            <p class="cue-error" id="cueError" hidden></p>
+            <div class="cue-history" id="cueHistory" hidden></div>
+          </div>
+          <div class="cue-heard" id="cueHeard">Heard: nothing yet</div>
+        </div>
+      </div>
+      <div class="pip-placeholder" id="pipPlaceholder" hidden>Your answers are in the pop-out window.</div>
+      <div class="live-actions">
+        <button class="btn btn-plain" id="popOutButton" type="button">Pop out answers</button>
+        <button class="btn btn-danger" id="endButton" type="button">End session</button>
+      </div>
+      <p class="muted small center">Drag the pop-out window anywhere, even to a second screen. It stays on top of your other windows.</p>
+    </section>
+
+    <section data-view="extension" class="stack center" hidden>
+      <h1 id="extTitle">Connecting the extension…</h1>
+      <p class="muted" id="extText"></p>
+      <button class="btn btn-wide" id="extHome" type="button">Back to home</button>
+    </section>
+
+    <section data-view="desktop" class="stack center" hidden>
+      <h1 id="desktopTitle">Connecting the CallCue app…</h1>
+      <p class="muted" id="desktopText"></p>
+      <button class="btn btn-wide" id="desktopOpen" type="button" hidden>Return to the CallCue app</button>
+      <button class="link-button" id="desktopHome" type="button">Go to the website instead</button>
+    </section>
+
+    <section data-view="ended" class="stack center" hidden>
+      <h1>Session finished</h1>
+      <p class="muted" id="endedText">Good luck!</p>
+      <button class="btn btn-wide" id="endedHome" type="button">Back to home</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

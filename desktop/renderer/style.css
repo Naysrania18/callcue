@@ -1,0 +1,198 @@
+/* Colours and shapes follow the Chrome extension overlay (extension/overlay.js). */
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  color: #F4F6FF;
+}
+
+.panel {
+  --fs: 19px;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(22, 33, 62, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+.logo { width: 20px; height: 20px; }
+.brand { font-size: 15px; font-weight: 800; }
+.spacer { flex: 1; }
+
+button { -webkit-app-region: no-drag; font-family: inherit; }
+.tool {
+  all: unset;
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+  font: 800 15px/1 "Nunito", "Segoe UI", system-ui, sans-serif;
+  color: #F4F6FF;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 7px 9px;
+  border-radius: 9px;
+}
+.tool:hover { background: rgba(255, 255, 255, 0.2); }
+.tool:focus-visible, .btn:focus-visible, .link:focus-visible { outline: 2px solid #8EA8FF; }
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+.screen[hidden], [hidden] { display: none !important; }
+
+h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+.muted { margin: 0; color: #A9B3D6; font-size: 15px; }
+.notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #FFC738;
+  color: #5A4300;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn {
+  all: unset;
+  -webkit-app-region: no-drag;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: center;
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: #6B4EF5;
+  box-shadow: 0 4px 0 #4C33C7;
+  color: #FFFFFF;
+  font: 800 16px/1.2 "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 #4C33C7; }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.btn-plain { background: rgba(255, 255, 255, 0.1); box-shadow: 0 4px 0 rgba(255, 255, 255, 0.12); }
+.btn-danger { background: #E5484D; box-shadow: 0 4px 0 #A8282E; }
+.btn-small { padding: 8px 14px; font-size: 14px; }
+.link {
+  all: unset;
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+  align-self: flex-start;
+  color: #A9B3D6;
+  font: 700 14px/1 "Nunito", "Segoe UI", system-ui, sans-serif;
+  text-decoration: underline;
+}
+
+.ready-head { display: flex; flex-direction: column; gap: 2px; }
+.email { font-size: 14px; color: #A9B3D6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.balance { font-size: 20px; font-weight: 800; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.actions .btn { flex: 1; }
+
+.mode-choice { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+.mode-option { flex: 1; cursor: pointer; -webkit-app-region: no-drag; }
+.mode-option input { position: absolute; opacity: 0; pointer-events: none; }
+.mode-option span {
+  display: block;
+  padding: 8px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  color: #A9B3D6;
+  font-weight: 800;
+  text-align: center;
+}
+.mode-option input:checked + span { border-color: #8EA8FF; color: #FFFFFF; background: rgba(142, 168, 255, 0.16); }
+.mode-option input:focus-visible + span { outline: 2px solid #8EA8FF; }
+
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 800; color: #A9B3D6; }
+textarea {
+  -webkit-app-region: no-drag;
+  min-height: 90px;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #F4F6FF;
+  font: 400 14px/1.4 "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+textarea:focus-visible { outline: 2px solid #8EA8FF; }
+select {
+  -webkit-app-region: no-drag;
+  padding: 8px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: #1D2850;
+  color: #F4F6FF;
+  font: 700 14px "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+select:focus-visible { outline: 2px solid #8EA8FF; }
+.small { font-size: 13px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Live session */
+.live { padding: 0; gap: 0; overflow: hidden; }
+.live-head { display: flex; align-items: center; gap: 8px; padding: 10px 16px 6px; }
+.status { font-size: 15px; font-weight: 700; color: #A9B3D6; }
+.timer { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: #7B86AA; flex: none; }
+.dot.listening { background: #2BD49B; }
+.dot.hearing { background: #FFC738; }
+.dot.thinking, .dot.answering { background: #8EA8FF; }
+.dot.error { background: #E5484D; }
+
+.live-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 18px 12px; font-size: var(--fs); line-height: 1.45; }
+.empty { margin: 0; color: #A9B3D6; font-size: 16px; }
+.say { margin: 0 0 0.5em; font-weight: 800; color: #FFFFFF; }
+ul { margin: 0; padding-left: 1.1em; }
+li { margin: 0 0 0.4em; }
+li::marker { color: #2BD49B; }
+.history { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: calc(var(--fs) * 0.8); opacity: 0.55; }
+.history .answer + .answer { margin-top: 10px; }
+.history .say { font-weight: 700; }
+.error { margin: 8px 0 0; color: #FFB4B8; font-size: 15px; }
+
+.live-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.heard { flex: 1; min-width: 0; font-size: 14px; color: #A9B3D6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.grip {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  -webkit-app-region: no-drag;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.35) 58%, transparent 58%, transparent 72%, rgba(255, 255, 255, 0.35) 72%, rgba(255, 255, 255, 0.35) 80%, transparent 80%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot.hearing, .dot.thinking { animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+}
