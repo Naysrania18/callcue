@@ -22,8 +22,8 @@
     "LS_VARIANT_SINGLE": "YOUR-SINGLE-INTERVIEW-VARIANT-ID",
     "LS_ALLOW_TEST_MODE": "true",
     // Where the Windows installer is hosted, for example a GitHub Releases link ending in .exe.
-    "DESKTOP_DOWNLOAD_URL": "https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.0/CallCue-Setup-0.1.0.exe",
+    "DESKTOP_DOWNLOAD_URL": "https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.2/CallCue-Setup-0.1.2.exe",
     // Where the Mac installer (.dmg) is hosted.
-    "DESKTOP_DOWNLOAD_URL_MAC": "https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.0/CallCue-0.1.0-mac.dmg"
+    "DESKTOP_DOWNLOAD_URL_MAC": "https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.2/CallCue-0.1.2-mac.dmg"
   }
 }
