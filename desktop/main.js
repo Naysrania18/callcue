@@ -367,6 +367,12 @@ function start() {
 
   /* ---------- Start ---------- */
 
+  // macOS delivers callcue:// links through this event (Windows passes them as a start-up argument).
+  app.on('open-url', (event, url) => {
+    event.preventDefault();
+    handleLink(url);
+  });
+
   app.on('second-instance', (_event, argv) => {
     const link = findLinkArg(argv);
     if (link) handleLink(link);

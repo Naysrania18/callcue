@@ -55,3 +55,16 @@ test('the download page has no inline scripts or styles and is linked from the s
   assert.match(await page('index.html'), /href="\/download\.html"/);
   assert.match(await page('app.html'), /href="\/download\.html"/);
 });
+
+test('the Mac app handles the callcue:// sign-in link', async () => {
+  const main = await readFile(new URL('../desktop/main.js', import.meta.url), 'utf8');
+  assert.match(main, /app\.on\('open-url'/);
+});
+
+test('the extension only trusts the CallCue site, not every workers.dev site', async () => {
+  const manifest = await readFile(new URL('../extension/manifest.json', import.meta.url), 'utf8');
+  assert.doesNotMatch(manifest, /\*\.workers\.dev/);
+  const config = await readFile(new URL('../extension/config.js', import.meta.url), 'utf8');
+  const site = config.match(/SITE_URL = '([^']+)'/)[1];
+  assert.ok(manifest.includes(`${site}/*`), 'manifest must list the site address from config.js');
+});

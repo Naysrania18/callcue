@@ -7,7 +7,7 @@
   "permissions": ["tabCapture", "activeTab", "storage", "scripting", "offscreen"],
   "host_permissions": [
     "http://localhost:8787/*",
-    "https://*.workers.dev/*",
+    "https://callcue.callcue.workers.dev/*",
     "https://meet.google.com/*",
     "https://teams.microsoft.com/*",
     "https://teams.live.com/*",
@@ -47,7 +47,7 @@
       "run_at": "document_idle"
     },
     {
-      "matches": ["http://localhost:8787/*", "https://*.workers.dev/*"],
+      "matches": ["http://localhost:8787/*", "https://callcue.callcue.workers.dev/*"],
       "js": ["site-bridge.js"],
       "run_at": "document_start"
     }
