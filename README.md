@@ -34,6 +34,23 @@ Made by **[Sandeep Kumar Naysrania](https://github.com/Naysrania18)**
 - **Chrome extension:** transparent, draggable overlay on Google Meet or Teams
 - **Desktop app:** Electron (Windows and Mac)
 
+## 📥 Download
+
+**Just want to use the app?** Get the installer (no coding needed):
+
+| Platform | Download |
+|---|---|
+| 🪟 Windows | [CallCue-Setup-0.1.3.exe](https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.3/CallCue-Setup-0.1.3.exe) |
+| 🍎 Mac | [CallCue-0.1.3-mac.dmg](https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.3/CallCue-0.1.3-mac.dmg) |
+
+All versions: [Releases page](https://github.com/Naysrania18/callcue-releases/releases).
+
+**Want the source code?**
+
+- **ZIP:** click the green **Code** button at the top of this page, then **Download ZIP**.
+- **git:** `git clone https://github.com/Naysrania18/callcue.git`
+- **Fork:** click **Fork** at the top right to get your own copy.
+
 ## 🚀 Quick start (run it on your own computer)
 
 You need [Node.js](https://nodejs.org) 20 or newer, plus free accounts at Supabase and Groq.
