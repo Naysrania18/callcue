@@ -2,7 +2,7 @@
 
 # 🎙️ CallCue
 
-**An open-source live interview and call assistant.**
+**A free and open-source live interview and call assistant.**
 It listens to your Google Meet or Microsoft Teams call in Chrome and shows short talking points, based on your CV, in a transparent overlay.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -34,7 +34,7 @@ Made by **[Sandeep Kumar Naysrania](https://github.com/Naysrania18)**
 - **Sign-in and database:** Supabase (Google sign-in)
 - **Speech to text:** Groq Whisper
 - **Answers:** Groq GPT-OSS by default, or Claude, with automatic fallback between them
-- **Payments (optional):** Lemon Squeezy (handles EU VAT for you)
+- **Payments (optional, off by default for your own copy):** Lemon Squeezy, only if you decide to charge for your own deployment
 - **Chrome extension:** transparent, draggable overlay on Google Meet or Teams
 - **Desktop app:** Electron (Windows and Mac)
 
@@ -118,14 +118,14 @@ test/              Automated tests for the server
 ## How interviews are counted
 
 - Usage is counted per account with interview credits. You decide how many credits each account gets, so you can run your own copy completely free for yourself or your team.
-- The server checks the session before every transcription and every answer. No valid paid session means no answer.
+- The server checks the session before every transcription and every answer. No valid session means no answer.
 - Starting an interview on a second device ends the first one, so one account cannot run on several computers at once.
 - If an interview ends without giving any answers, it goes back to the account automatically.
 - Each interview is capped at 400 transcriptions and 150 answers to stop abuse.
 
 ## 🛠️ Full setup
 
-You need free accounts at Supabase, Groq, Cloudflare and Lemon Squeezy, plus Node.js 20 or newer.
+You need free accounts at Supabase, Groq and Cloudflare, plus Node.js 20 or newer. Lemon Squeezy is only needed if you want to charge for your own deployment.
 
 ### 1. Supabase
 
@@ -139,7 +139,9 @@ You need free accounts at Supabase, Groq, Cloudflare and Lemon Squeezy, plus Nod
 
 Create an API key at https://console.groq.com/keys. Before launch, move to Groq's paid Developer plan so many users at once do not hit free-tier limits.
 
-### 3. Lemon Squeezy
+### 3. Lemon Squeezy (optional)
+
+Skip this step if you do not want to charge anyone.
 
 1. Create a store and a product called "1 interview" with the price you choose. Copy its **variant ID**.
 2. Optional: a second product "3 interviews" at a price you choose. Copy its variant ID.
