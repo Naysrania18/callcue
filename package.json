@@ -2,7 +2,7 @@
   "name": "callcue",
   "private": true,
   "description": "Open-source live interview and call assistant: listens to Google Meet or Teams and shows short talking points based on your CV.",
-  "author": "Sandeep Naysrania",
+  "author": "Sandeep Kumar Naysrania",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/Naysrania18/callcue.git" },
   "type": "module",
