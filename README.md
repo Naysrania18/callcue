@@ -1,13 +1,85 @@
-# CallCue
+<div align="center">
 
-A website that listens to a Google Meet or Microsoft Teams call in Chrome and shows short talking points based on the user's CV.
+# 🎙️ CallCue
+
+**An open-source live interview and call assistant.**
+It listens to your Google Meet or Microsoft Teams call in Chrome and shows short talking points, based on your CV, in a transparent overlay.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
+[![Built on Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-orange.svg)](https://workers.cloudflare.com)
+
+Made by **[Sandeep Naysrania](https://github.com/Naysrania18)**
+
+⭐ **If CallCue helps you, please star the repo. It helps other people find it.** ⭐
+
+</div>
+
+---
+
+## ✨ What it does
+
+1. You sign in and add your CV.
+2. You join a Google Meet or Teams call in Chrome (or use the desktop app).
+3. CallCue turns the call audio into text and writes short, relevant talking points from your CV.
+4. The points appear in a draggable overlay on top of the call.
+
+## 🧱 Tech stack
 
 - **Website and server:** Cloudflare Workers (one project serves both)
 - **Sign-in and database:** Supabase (Google sign-in)
 - **Speech to text:** Groq Whisper
 - **Answers:** Groq GPT-OSS by default, or Claude, with automatic fallback between them
-- **Payments:** Lemon Squeezy (handles EU VAT for you)
-- **Chrome extension:** shows answers in a transparent, draggable overlay on top of Google Meet or Teams
+- **Payments (optional):** Lemon Squeezy (handles EU VAT for you)
+- **Chrome extension:** transparent, draggable overlay on Google Meet or Teams
+- **Desktop app:** Electron (Windows and Mac)
+
+## 🚀 Quick start (run it on your own computer)
+
+You need [Node.js](https://nodejs.org) 20 or newer, plus free accounts at Supabase and Groq.
+
+```bash
+git clone https://github.com/Naysrania18/callcue.git
+cd callcue
+npm install
+cp .dev.vars.example .dev.vars   # then open .dev.vars and paste YOUR OWN keys
+npm run dev                      # opens http://localhost:8787
+npm test                         # runs the automated tests
+```
+
+> 🔑 **This repo contains no API keys.** You bring your own. `.dev.vars` is git-ignored, so your keys never get committed. Never paste a key into any file that is not git-ignored.
+
+For the full guide (database, sign-in, payments, deploying to the internet, Chrome extension), see **[Full setup](#-full-setup)** below.
+
+## 🍴 Fork it and make it yours
+
+This project is MIT licensed, so you can use it, change it, sell it or learn from it. Some ideas:
+
+- Add more languages or more call platforms (Zoom, Webex)
+- Add other AI providers (OpenAI, Gemini, local models)
+- Improve the overlay design or add a dark and light theme
+- Make a mobile version, or write better prompts
+- Translate the website
+
+To fork: press **Fork** at the top right of this page, then follow the Quick start with your own copy. Before deploying your fork, search for `YOUR-` in `wrangler.jsonc` and fill in your own values, and set `SITE_URL` in `extension/config.js` and `desktop/config.json` to your own address.
+
+## 🤝 Contributing
+
+Contributions of any size are welcome, from fixing a typo to adding a feature.
+
+1. Fork the repo and create a branch: `git checkout -b my-feature`
+2. Make your change and run `npm test`
+3. Commit and push, then open a Pull Request that explains what you changed and why
+
+Found a bug or have an idea? [Open an issue](https://github.com/Naysrania18/callcue/issues). If you find a **security problem**, please do not post it publicly. Contact the author through their GitHub profile instead.
+
+## ⚖️ Please use it responsibly
+
+CallCue is for practice, preparation and accessibility. Some interviews, employers and countries have rules about using assistance during a live call, and you may need the other side's consent to process call audio. You are responsible for following those rules.
+
+---
+
+## 📖 Overview
 
 ## Project layout
 
@@ -30,7 +102,7 @@ test/              Automated tests for the server
 - If an interview ends without giving any answers, it goes back to the account automatically.
 - Each interview is capped at 400 transcriptions and 150 answers to stop abuse.
 
-## Setup
+## 🛠️ Full setup
 
 You need free accounts at Supabase, Groq, Cloudflare and Lemon Squeezy, plus Node.js 20 or newer.
 
@@ -122,3 +194,15 @@ npm test                         # runs the automated server tests
 - Card details are handled entirely by Lemon Squeezy.
 - Call audio and transcripts are not stored.
 - Pages send a strict Content Security Policy and other security headers.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 [Sandeep Naysrania](https://github.com/Naysrania18). Free to use, modify and share.
+
+---
+
+<div align="center">
+
+**Built by [Sandeep Naysrania](https://github.com/Naysrania18). If you like it, ⭐ star it, 🍴 fork it, and share it.**
+
+</div>
