@@ -34,7 +34,6 @@ Made by **[Sandeep Kumar Naysrania](https://github.com/Naysrania18)**
 - **Sign-in and database:** Supabase (Google sign-in)
 - **Speech to text:** Groq Whisper
 - **Answers:** Groq GPT-OSS by default, or Claude, with automatic fallback between them
-- **Payments (optional, off by default for your own copy):** Lemon Squeezy, only if you decide to charge for your own deployment
 - **Chrome extension:** transparent, draggable overlay on Google Meet or Teams
 - **Desktop app:** Electron (Windows and Mac)
 
@@ -56,7 +55,7 @@ All versions: [Releases page](https://github.com/Naysrania18/callcue-releases/re
 3. If macOS asks for permission to record the screen or system audio, allow it in **System Settings → Privacy & Security**. CallCue only uses it to hear the call, and never records video.
 4. Sign in, join your Google Meet or Teams call, and start.
 
-No installer needed? The **Chrome extension** also works on Mac. See [Chrome extension](#5-chrome-extension).
+No installer needed? The **Chrome extension** also works on Mac. See [Chrome extension](#4-chrome-extension).
 
 
 **Want the source code?**
@@ -80,7 +79,7 @@ npm test                         # runs the automated tests
 
 > 🔑 **This repo contains no API keys.** You bring your own. `.dev.vars` is git-ignored, so your keys never get committed. Never paste a key into any file that is not git-ignored.
 
-For the full guide (database, sign-in, payments, deploying to the internet, Chrome extension), see **[Full setup](#-full-setup)** below.
+For the full guide (database, sign-in, deploying to the internet, Chrome extension), see **[Full setup](#-full-setup)** below.
 
 ## 🍴 Fork it and make it yours
 
@@ -118,24 +117,26 @@ CallCue is for practice, preparation and accessibility. Some interviews, employe
 public/            Website: landing page, app, legal pages, styles, browser code
 src/worker.js      Server entry: serves the website and the /api routes
 src/api.js         API routes and checks
-src/lib/           Sign-in, database, AI, payments and helpers
-supabase/schema.sql  Database tables and credit rules
+src/lib/           Sign-in, database, AI and helpers
+supabase/schema.sql  Database tables and session rules
 supabase/002_extension.sql  Extension sign-in (run after schema.sql)
+supabase/003_free_sessions.sql  Only for databases created before the free version
 extension/         The CallCue Chrome extension
 test/              Automated tests for the server
 ```
 
-## How interviews are counted
+## How sessions work
 
-- Usage is counted per account with interview credits. You decide how many credits each account gets, so you can run your own copy completely free for yourself or your team.
+- CallCue is **free to use**. There are no payments, credits or plans. Every account can start a session whenever it wants.
+- Each session lasts up to 60 minutes.
 - The server checks the session before every transcription and every answer. No valid session means no answer.
-- Starting an interview on a second device ends the first one, so one account cannot run on several computers at once.
-- If an interview ends without giving any answers, it goes back to the account automatically.
-- Each interview is capped at 400 transcriptions and 150 answers to stop abuse.
+- Starting a session on a second device ends the first one, so one account cannot run on several computers at once.
+- Each session is capped at 400 transcriptions and 150 answers to stop abuse.
+- If you run your own copy, you pay only for your own Groq (or Claude) usage, so keep an eye on it.
 
 ## 🛠️ Full setup
 
-You need free accounts at Supabase, Groq and Cloudflare, plus Node.js 20 or newer. Lemon Squeezy is only needed if you want to charge for your own deployment.
+You need free accounts at Supabase, Groq and Cloudflare, plus Node.js 20 or newer.
 
 ### 1. Supabase
 
@@ -149,32 +150,18 @@ You need free accounts at Supabase, Groq and Cloudflare, plus Node.js 20 or newe
 
 Create an API key at https://console.groq.com/keys. Before launch, move to Groq's paid Developer plan so many users at once do not hit free-tier limits.
 
-### 3. Lemon Squeezy (optional)
-
-Skip this step if you do not want to charge anyone.
-
-1. Create a store and a product called "1 interview" with the price you choose. Copy its **variant ID**.
-2. Optional: a second product "3 interviews" at a price you choose. Copy its variant ID.
-3. Create an API key under **Settings → API**.
-4. Create a webhook under **Settings → Webhooks**:
-   - URL: `https://YOUR-DOMAIN/api/webhooks/lemonsqueezy`
-   - Events: `order_created` and `order_refunded`
-   - Set a signing secret and copy it.
-
-### 4. Cloudflare
+### 3. Cloudflare
 
 ```
 npm install
 npx wrangler login
 ```
 
-Edit `wrangler.jsonc` and fill in `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `LS_STORE_ID` and `LS_VARIANT_SINGLE` (and add `"LS_VARIANT_PACK3": "..."` if you made the 3-pack). Then add the secrets. Each command asks you to paste the value:
+Edit `wrangler.jsonc` and fill in `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and the two installer download links (or leave the download links empty). Then add the secrets. Each command asks you to paste the value:
 
 ```
 npx wrangler secret put SUPABASE_SERVICE_KEY
 npx wrangler secret put GROQ_API_KEY
-npx wrangler secret put LS_API_KEY
-npx wrangler secret put LS_WEBHOOK_SECRET
 ```
 
 Optional, to use Claude for answers:
@@ -191,7 +178,7 @@ Deploy:
 npm run deploy
 ```
 
-### 5. Chrome extension
+### 4. Chrome extension
 
 1. In Supabase SQL Editor, run `supabase/002_extension.sql` once.
 2. In Chrome open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `extension` folder.
@@ -205,11 +192,10 @@ Before publishing to the Chrome Web Store:
 - In `extension/manifest.json`, replace `http://localhost:8787/*` and `https://*.workers.dev/*` (in `host_permissions` and the second `content_scripts` entry) with your live address, for example `https://callcue.yourname.workers.dev/*`.
 - Describe it in the store as a call and interview practice assistant.
 
-### 6. Before going live
+### 5. Before going live
 
-- Set `"LS_ALLOW_TEST_MODE": "false"` in `wrangler.jsonc` so test payments no longer add interviews.
 - Fill in every `[BRACKET]` in `public/privacy.html` and `public/terms.html`, and have them reviewed.
-- Do a full test: sign in, use an interview, and, if you enabled payments, buy one in Lemon Squeezy test mode, use it, and refund it.
+- Do a full test: sign in, fill in your profile, start a session and check that answers appear.
 
 ## Local testing
 
@@ -223,8 +209,6 @@ npm test                         # runs the automated server tests
 
 - API keys live only on the server as Cloudflare secrets. The browser never sees them.
 - Browsers cannot read or change the database directly. Row-level security is on, and every database function is locked to the server.
-- Payment webhooks are checked with an HMAC signature, and each order adds interviews only once.
-- Card details are handled entirely by Lemon Squeezy.
 - Call audio and transcripts are not stored.
 - Pages send a strict Content Security Policy and other security headers.
 

@@ -18,9 +18,6 @@
     "GROQ_ANSWER_MODEL": "openai/gpt-oss-120b",
     "ANTHROPIC_MODEL": "claude-haiku-5-5",
     "WHISPER_LANGUAGE": "en",
-    "LS_STORE_ID": "YOUR-LEMON-SQUEEZY-STORE-ID",
-    "LS_VARIANT_SINGLE": "YOUR-SINGLE-INTERVIEW-VARIANT-ID",
-    "LS_ALLOW_TEST_MODE": "true",
     // Where the Windows installer is hosted, for example a GitHub Releases link ending in .exe.
     "DESKTOP_DOWNLOAD_URL": "https://github.com/YOUR-USER/YOUR-RELEASES-REPO/releases/download/v0.1.3/CallCue-Setup-0.1.3.exe",
     // Where the Mac installer (.dmg) is hosted.

@@ -106,7 +106,7 @@ begin
 end;
 $$;
 
--- Starts an interview: uses the free interview first, then one paid credit.
+-- Starts an interview. CallCue is free to use, so no credit is needed.
 -- Any other live session for the same user is closed, so one account runs on one device at a time.
 create or replace function public.start_session(p_user uuid)
 returns json
@@ -130,17 +130,10 @@ begin
 
   select * into v_profile from public.profiles where id = p_user;
 
-  if not v_profile.free_interview_used then
-    v_kind := 'free';
-    v_minutes := 30;
-    update public.profiles set free_interview_used = true, updated_at = now() where id = p_user;
-  elsif v_profile.credits > 0 then
-    v_kind := 'paid';
-    v_minutes := 60;
-    update public.profiles set credits = credits - 1, updated_at = now() where id = p_user;
-  else
-    return json_build_object('ok', false, 'error', 'no_credits');
-  end if;
+  -- CallCue is free to use: every account can always start a session (60 minutes each).
+  -- Sessions are still capped by time and by the transcription and answer limits.
+  v_kind := 'free';
+  v_minutes := 60;
 
   insert into public.sessions (user_id, kind, expires_at)
   values (p_user, v_kind, now() + make_interval(mins => v_minutes))

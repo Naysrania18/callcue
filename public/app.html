@@ -29,7 +29,7 @@
     <section data-view="login" class="stack" hidden>
       <div class="card stack center">
         <h1>Let's get you ready</h1>
-        <p class="muted">Sign in to try your first session free.</p>
+        <p class="muted">Sign in to start. CallCue is free to use.</p>
         <button class="btn btn-wide" id="googleSignIn" type="button">Continue with Google</button>
         <p class="muted small">By continuing you agree to the <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy policy</a>.</p>
       </div>
@@ -75,10 +75,10 @@
 
       <div class="card stack">
         <div class="balance">
-          <div class="balance-count" id="balanceCount">1</div>
+          <div class="balance-count" id="balanceCount">∞</div>
           <div>
-            <h2 id="balanceTitle">Free session</h2>
-            <p id="balanceText">Up to 30 minutes, on us.</p>
+            <h2 id="balanceTitle">Free to use</h2>
+            <p id="balanceText">Each session lasts up to 60 minutes.</p>
           </div>
         </div>
         <fieldset class="mode-choice">
@@ -87,17 +87,6 @@
           <label class="mode-option"><input type="radio" name="mode" value="interview"><span>Interview</span></label>
         </fieldset>
         <button class="btn btn-mint btn-wide" id="startButton" type="button">Start session</button>
-      </div>
-
-      <div class="card stack">
-        <div>
-          <h3>Buy sessions</h3>
-          <p class="muted">Each session lasts up to 60 minutes. If it gives you no answers, you get it back.</p>
-        </div>
-        <div class="row">
-          <button class="btn btn-plain" id="buySingle" type="button">Buy 1 for €5</button>
-          <button class="btn btn-plain" id="buyPack" type="button" hidden>Buy 3 for €12</button>
-        </div>
       </div>
 
       <div class="card stack">

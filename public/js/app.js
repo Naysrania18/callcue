@@ -106,27 +106,11 @@ function renderHome() {
   $('homeTitle').textContent = name ? `Ready when you are, ${name}` : 'Ready when you are';
 
   const start = $('startButton');
-  if (profile.freeInterviewAvailable) {
-    $('balanceCount').textContent = '1';
-    $('balanceTitle').textContent = 'Free session';
-    $('balanceText').textContent = 'Up to 30 minutes, on us.';
-    start.textContent = 'Start free session';
-    start.disabled = false;
-  } else if (profile.credits > 0) {
-    $('balanceCount').textContent = String(profile.credits);
-    $('balanceTitle').textContent = profile.credits === 1 ? '1 session left' : `${profile.credits} sessions left`;
-    $('balanceText').textContent = 'Each one lasts up to 60 minutes.';
-    start.textContent = 'Start session';
-    start.disabled = false;
-  } else {
-    $('balanceCount').textContent = '0';
-    $('balanceTitle').textContent = 'No sessions left';
-    $('balanceText').textContent = 'Buy one below to start.';
-    start.textContent = 'Start session';
-    start.disabled = true;
-  }
-  $('buySingle').hidden = !profile.packs.includes('single');
-  $('buyPack').hidden = !profile.packs.includes('pack3');
+  $('balanceCount').textContent = '∞';
+  $('balanceTitle').textContent = 'Free to use';
+  $('balanceText').textContent = 'Each session lasts up to 60 minutes.';
+  start.textContent = 'Start session';
+  start.disabled = false;
 }
 
 /* ---------- Setup ---------- */
@@ -169,41 +153,6 @@ async function saveProfile() {
   } finally {
     busy(button, false);
   }
-}
-
-/* ---------- Payments ---------- */
-
-async function buy(pack, button) {
-  busy(button, true, 'Opening payment…');
-  try {
-    const { url } = await getJson('/api/checkout', { method: 'POST', json: { pack } });
-    location.assign(url);
-  } catch (err) {
-    toast(err.message);
-    busy(button, false);
-  }
-}
-
-async function waitForPayment() {
-  const params = new URLSearchParams(location.search);
-  if (!params.has('paid')) return;
-  history.replaceState(null, '', '/app.html');
-  const before = profile.credits;
-  toast('Payment received. Adding your session…', 20000);
-  for (let attempt = 0; attempt < 10; attempt += 1) {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    try {
-      await loadProfile();
-    } catch {
-      continue;
-    }
-    if (profile.credits > before) {
-      renderHome();
-      toast('Your session is ready.');
-      return;
-    }
-  }
-  toast('Your payment is still being confirmed. Refresh this page in a minute.', 8000);
 }
 
 /* ---------- Live session ---------- */
@@ -653,8 +602,6 @@ function bind() {
   $('connectBack').addEventListener('click', () => showView('home'));
   $('connectButton').addEventListener('click', connectCall);
 
-  $('buySingle').addEventListener('click', () => buy('single', $('buySingle')));
-  $('buyPack').addEventListener('click', () => buy('pack3', $('buyPack')));
   $('editProfile').addEventListener('click', openSetup);
   $('connectExtension').addEventListener('click', linkExtension);
   $('extHome').addEventListener('click', () => {
@@ -669,7 +616,7 @@ function bind() {
     showView('home');
   });
   $('deleteAccount').addEventListener('click', async () => {
-    const sure = window.confirm('Delete your account, saved details and remaining sessions? This cannot be undone.');
+    const sure = window.confirm('Delete your account and saved details? This cannot be undone.');
     if (!sure) return;
     try {
       await apiFetch('/api/account', { method: 'DELETE' });
@@ -729,7 +676,6 @@ async function start() {
       return;
     }
     route();
-    await waitForPayment();
   } catch (err) {
     showView('login');
     toast(err.message || 'Could not load CallCue. Refresh the page.');
