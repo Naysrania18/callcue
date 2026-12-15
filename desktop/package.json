@@ -91,5 +91,8 @@
   },
   "optionalDependencies": {
     "@kokapuk/application-loopback": "1.0.2"
+  },
+  "overrides": {
+    "tar": "8.1.9"
   }
 }
