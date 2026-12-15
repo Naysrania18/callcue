@@ -101,7 +101,7 @@ Contributions of any size are welcome, from fixing a typo to adding a feature.
 2. Make your change and run `npm test`
 3. Commit and push, then open a Pull Request that explains what you changed and why
 
-Found a bug or have an idea? [Open an issue](https://github.com/Naysrania18/callcue/issues). If you find a **security problem**, please do not post it publicly. Contact the author through their GitHub profile instead.
+Found a bug or have an idea? [Open an issue](https://github.com/Naysrania18/callcue/issues). If you find a **security problem**, please do not post it publicly. Follow [SECURITY.md](SECURITY.md) to report it privately.
 
 ## ⚖️ Please use it responsibly
 
@@ -132,6 +132,7 @@ test/              Automated tests for the server
 - The server checks the session before every transcription and every answer. No valid session means no answer.
 - Starting a session on a second device ends the first one, so one account cannot run on several computers at once.
 - Each session is capped at 400 transcriptions and 150 answers to stop abuse.
+- Each account can start at most 10 sessions in 24 hours.
 - If you run your own copy, you pay only for your own Groq (or Claude) usage, so keep an eye on it.
 
 ## 🛠️ Full setup
@@ -208,6 +209,7 @@ npm test                         # runs the automated server tests
 ## Security notes
 
 - API keys live only on the server as Cloudflare secrets. The browser never sees them.
+- Set a spending limit in your Groq account. Free use means every user costs you API calls.
 - Browsers cannot read or change the database directly. Row-level security is on, and every database function is locked to the server.
 - Call audio and transcripts are not stored.
 - Pages send a strict Content Security Policy and other security headers.

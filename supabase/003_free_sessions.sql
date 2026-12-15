@@ -1,5 +1,6 @@
 -- Run this ONCE in the Supabase SQL Editor if you already ran schema.sql before.
--- It makes CallCue free to use: no credits or payment are needed to start a session.
+-- It makes CallCue free to use: no credits or payment are needed to start a session,
+-- and it limits each account to 10 sessions per 24 hours to stop abuse.
 -- New installs do not need this file, because schema.sql already has the change.
 
 create or replace function public.start_session(p_user uuid)
@@ -16,6 +17,11 @@ begin
   perform 1 from public.profiles where id = p_user for update;
   if not found then
     return json_build_object('ok', false, 'error', 'no_profile');
+  end if;
+
+  -- Abuse protection: one account can start at most 10 sessions in any 24 hours.
+  if (select count(*) from public.sessions where user_id = p_user and started_at > now() - interval '24 hours') >= 10 then
+    return json_build_object('ok', false, 'error', 'daily_limit');
   end if;
 
   for v_old in select id from public.sessions where user_id = p_user and status = 'active' loop

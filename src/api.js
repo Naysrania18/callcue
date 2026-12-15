@@ -2,7 +2,6 @@ import { HttpError, json, errorResponse, readJson, readBytes, cleanText } from '
 import { requireUser, rpc, deleteAuthUser, bearerToken, forgetToken, sha256Hex, newExtensionToken } from './lib/supabase.js';
 import { LIMITS, profileContext, userPrompt, parseMode, systemPrompt } from './lib/prompt.js';
 import { transcribe, answerStream, audioFileName } from './lib/ai.js';
-import { availablePacks, createCheckout, verifySignature, parseOrderEvent } from './lib/payments.js';
 
 const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
@@ -12,7 +11,7 @@ const SESSION_ERRORS = {
   ended: [409, 'This session has ended.'],
   expired: [409, 'Time is up for this session.'],
   limit: [429, 'This session reached its usage limit.'],
-  no_credits: [402, 'You have no sessions left. Buy one to continue.'],
+  daily_limit: [429, 'You have reached the limit of 10 sessions in 24 hours. Try again later.'],
   no_profile: [404, 'Finish setting up your profile first.']
 };
 
@@ -21,14 +20,12 @@ function sessionError(code) {
   return new HttpError(status, code, message);
 }
 
-function publicProfile(profile, env) {
+function publicProfile(profile) {
   return {
     email: profile.email || '',
     cv: profile.cv || '',
     jobDescription: profile.job_description || '',
-    freeInterviewAvailable: !profile.free_interview_used,
-    credits: profile.credits || 0,
-    packs: Object.keys(availablePacks(env))
+    freeToUse: true
   };
 }
 
@@ -62,7 +59,7 @@ const routes = [
 
   ['GET', /^\/api\/me$/, async (request, env) => {
     const user = await requireUser(request, env);
-    return json(publicProfile(await loadProfile(env, user), env));
+    return json(publicProfile(await loadProfile(env, user)));
   }],
 
   ['PUT', /^\/api\/profile$/, async (request, env) => {
@@ -74,7 +71,7 @@ const routes = [
       p_cv: cleanText(body.cv, LIMITS.cv),
       p_job: cleanText(body.jobDescription, LIMITS.jobDescription)
     });
-    return json(publicProfile(profile, env));
+    return json(publicProfile(profile));
   }],
 
   ['DELETE', /^\/api\/account$/, async (request, env) => {
@@ -148,41 +145,6 @@ const routes = [
       const token = bearerToken(request);
       await rpc(env, 'revoke_extension_token', { p_hash: await sha256Hex(token) });
       forgetToken(token);
-    }
-    return json({ ok: true });
-  }],
-
-  ['POST', /^\/api\/checkout$/, async (request, env) => {
-    const user = await requireUser(request, env);
-    const body = await readJson(request, 4 * 1024);
-    await loadProfile(env, user);
-    const origin = new URL(request.url).origin;
-    const url = await createCheckout(env, user, body.pack || 'single', origin);
-    return json({ url });
-  }],
-
-  ['POST', /^\/api\/webhooks\/lemonsqueezy$/, async (request, env) => {
-    const raw = await readBytes(request, 256 * 1024);
-    const valid = await verifySignature(raw, request.headers.get('x-signature'), env.LS_WEBHOOK_SECRET);
-    if (!valid) throw new HttpError(401, 'bad_signature', 'Invalid signature.');
-    let payload;
-    try {
-      payload = JSON.parse(new TextDecoder().decode(raw));
-    } catch {
-      throw new HttpError(400, 'bad_json', 'Invalid JSON.');
-    }
-    const event = parseOrderEvent(env, payload);
-    if (!event) return json({ ok: true, ignored: true });
-    if (event.type === 'refund') {
-      await rpc(env, 'refund_purchase', { p_order: event.orderId });
-    } else {
-      await rpc(env, 'add_purchase', {
-        p_order: event.orderId,
-        p_user: event.userId,
-        p_credits: event.credits,
-        p_amount: event.amountCents,
-        p_currency: event.currency
-      });
     }
     return json({ ok: true });
   }]

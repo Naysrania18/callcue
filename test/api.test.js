@@ -10,11 +10,7 @@ const env = {
   SUPABASE_SERVICE_KEY: 'sb_secret_test',
   GROQ_API_KEY: 'gsk_test',
   ANTHROPIC_API_KEY: 'sk-ant-test',
-  ANSWER_PROVIDER: 'anthropic',
-  LS_API_KEY: 'ls-key',
-  LS_STORE_ID: '42',
-  LS_VARIANT_SINGLE: '111',
-  LS_WEBHOOK_SECRET: 'webhook-secret'
+  ANSWER_PROVIDER: 'anthropic'
 };
 
 let calls;
@@ -65,7 +61,6 @@ beforeEach(() => {
     anthropic: () => anthropicText('BDD means ', 'writing tests as behaviour.\n- Given-When-Then'),
     groq: () => groqText('Groq answer.'),
     whisper: () => Response.json({ text: 'What is BDD?' }),
-    checkout: () => Response.json({ data: { attributes: { url: 'https://pay.test/checkout/abc' } } })
   };
   globalThis.fetch = async (input, init = {}) => {
     const url = String(input);
@@ -83,7 +78,6 @@ beforeEach(() => {
     if (url === 'https://api.anthropic.com/v1/messages') return providers.anthropic(init);
     if (url === 'https://api.groq.com/openai/v1/chat/completions') return providers.groq(init);
     if (url === 'https://api.groq.com/openai/v1/audio/transcriptions') return providers.whisper(init);
-    if (url === 'https://api.lemonsqueezy.com/v1/checkouts') return providers.checkout(init);
     throw new Error(`Unexpected fetch: ${url}`);
   };
 });
@@ -100,12 +94,6 @@ function request(method, path, { body, token = 'good-token', headers = {} } = {}
     }
   }
   return handleApi(new Request(`https://app.test${path}`, init), env);
-}
-
-async function sign(body) {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.LS_WEBHOOK_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body));
-  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 function rpcCall(name) {
@@ -150,9 +138,7 @@ test('returns the profile in a browser-safe shape', async () => {
     email: 'a@b.c',
     cv: 'Java dev',
     jobDescription: 'QA role',
-    freeInterviewAvailable: true,
-    credits: 0,
-    packs: ['single']
+    freeToUse: true
   });
 });
 
@@ -170,11 +156,11 @@ test('saves the profile with length limits', async () => {
   assert.equal(args.p_job, 'Tester');
 });
 
-test('starting a session without credits returns 402', async () => {
-  rpcResults.start_session = () => ({ ok: false, error: 'no_credits' });
+test('starting too many sessions in a day returns 429', async () => {
+  rpcResults.start_session = () => ({ ok: false, error: 'daily_limit' });
   const res = await request('POST', '/api/sessions');
-  assert.equal(res.status, 402);
-  assert.equal((await res.json()).error.code, 'no_credits');
+  assert.equal(res.status, 429);
+  assert.equal((await res.json()).error.code, 'daily_limit');
 });
 
 test('starting a session returns the session', async () => {
@@ -289,65 +275,9 @@ test('ending a session reports a refund', async () => {
   assert.deepEqual(await res.json(), { refunded: true });
 });
 
-test('checkout passes the user ID to the payment page', async () => {
-  const res = await request('POST', '/api/checkout', { body: { pack: 'single' } });
-  assert.deepEqual(await res.json(), { url: 'https://pay.test/checkout/abc' });
-  const sent = JSON.parse(calls.find((c) => c.url.includes('lemonsqueezy')).init.body);
-  assert.equal(sent.data.attributes.checkout_data.custom.user_id, 'user-1');
-  assert.equal(sent.data.relationships.variant.data.id, '111');
-  assert.equal(sent.data.attributes.product_options.redirect_url, 'https://app.test/app.html?paid=1');
-});
-
-test('checkout rejects packs that are not configured', async () => {
-  const res = await request('POST', '/api/checkout', { body: { pack: 'pack3' } });
-  assert.equal(res.status, 400);
-});
-
-function orderPayload(overrides = {}) {
-  return {
-    meta: { event_name: 'order_created', custom_data: { user_id: 'user-1' } },
-    data: {
-      type: 'orders',
-      id: '9001',
-      attributes: {
-        status: 'paid',
-        total: 500,
-        currency: 'EUR',
-        test_mode: false,
-        first_order_item: { variant_id: 111, quantity: 1 },
-        ...overrides
-      }
-    }
-  };
-}
-
-test('webhook rejects a bad signature', async () => {
-  const body = JSON.stringify(orderPayload());
-  const res = await request('POST', '/api/webhooks/lemonsqueezy', { token: null, body, headers: { 'x-signature': 'deadbeef' } });
-  assert.equal(res.status, 401);
-  assert.equal(rpcCall('add_purchase'), null);
-});
-
-test('webhook adds one session for a paid order', async () => {
-  const body = JSON.stringify(orderPayload());
-  const res = await request('POST', '/api/webhooks/lemonsqueezy', { token: null, body, headers: { 'x-signature': await sign(body) } });
-  assert.equal(res.status, 200);
-  assert.deepEqual(rpcCall('add_purchase'), { p_order: '9001', p_user: 'user-1', p_credits: 1, p_amount: 500, p_currency: 'EUR' });
-});
-
-test('webhook ignores test-mode orders unless allowed', async () => {
-  const body = JSON.stringify(orderPayload({ test_mode: true }));
-  const res = await request('POST', '/api/webhooks/lemonsqueezy', { token: null, body, headers: { 'x-signature': await sign(body) } });
-  assert.deepEqual(await res.json(), { ok: true, ignored: true });
-  assert.equal(rpcCall('add_purchase'), null);
-});
-
-test('webhook removes sessions on refund', async () => {
-  const payload = orderPayload();
-  payload.meta.event_name = 'order_refunded';
-  const body = JSON.stringify(payload);
-  await request('POST', '/api/webhooks/lemonsqueezy', { token: null, body, headers: { 'x-signature': await sign(body) } });
-  assert.deepEqual(rpcCall('refund_purchase'), { p_order: '9001' });
+test('the old payment endpoints no longer exist', async () => {
+  assert.equal((await request('POST', '/api/checkout', { body: { pack: 'single' } })).status, 404);
+  assert.equal((await request('POST', '/api/webhooks/lemonsqueezy', { token: null, body: '{}' })).status, 404);
 });
 
 test('unknown routes and wrong methods', async () => {

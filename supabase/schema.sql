@@ -124,6 +124,11 @@ begin
     return json_build_object('ok', false, 'error', 'no_profile');
   end if;
 
+  -- Abuse protection: one account can start at most 10 sessions in any 24 hours.
+  if (select count(*) from public.sessions where user_id = p_user and started_at > now() - interval '24 hours') >= 10 then
+    return json_build_object('ok', false, 'error', 'daily_limit');
+  end if;
+
   for v_old in select id from public.sessions where user_id = p_user and status = 'active' loop
     perform public.close_session(v_old.id);
   end loop;

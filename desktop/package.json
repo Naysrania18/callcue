@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
-    "electron": "44.9.0",
+    "electron": "44.12.2",
     "electron-builder": "26.17.0"
   },
   "build": {
