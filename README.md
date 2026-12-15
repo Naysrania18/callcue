@@ -43,7 +43,7 @@ Made by **[Sandeep Kumar Naysrania](https://github.com/Naysrania18)**
 
 | Platform | Download |
 |---|---|
-| 🪟 Windows | [CallCue-Setup-0.1.3.exe](https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.3/CallCue-Setup-0.1.3.exe) |
+| 🪟 Windows | [CallCue-Setup-0.1.4.exe](https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.4/CallCue-Setup-0.1.4.exe) |
 | 🍎 Mac | [CallCue-0.1.3-mac.dmg](https://github.com/Naysrania18/callcue-releases/releases/download/v0.1.3/CallCue-0.1.3-mac.dmg) |
 
 All versions: [Releases page](https://github.com/Naysrania18/callcue-releases/releases).

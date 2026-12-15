@@ -19,7 +19,7 @@
     "ANTHROPIC_MODEL": "claude-haiku-5-5",
     "WHISPER_LANGUAGE": "en",
     // Where the Windows installer is hosted, for example a GitHub Releases link ending in .exe.
-    "DESKTOP_DOWNLOAD_URL": "https://github.com/YOUR-USER/YOUR-RELEASES-REPO/releases/download/v0.1.3/CallCue-Setup-0.1.3.exe",
+    "DESKTOP_DOWNLOAD_URL": "https://github.com/YOUR-USER/YOUR-RELEASES-REPO/releases/download/v0.1.4/CallCue-Setup-0.1.4.exe",
     // Where the Mac installer (.dmg) is hosted.
     "DESKTOP_DOWNLOAD_URL_MAC": "https://github.com/YOUR-USER/YOUR-RELEASES-REPO/releases/download/v0.1.3/CallCue-0.1.3-mac.dmg"
   }
