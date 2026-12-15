@@ -9,7 +9,7 @@ It listens to your Google Meet or Microsoft Teams call in Chrome and shows short
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
 [![Built on Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-orange.svg)](https://workers.cloudflare.com)
 
-Made by **[Sandeep Naysrania](https://github.com/Naysrania18)**
+Made by **[Sandeep Kumar Naysrania](https://github.com/Naysrania18)**
 
 ⭐ **If CallCue helps you, please star the repo. It helps other people find it.** ⭐
 
@@ -197,12 +197,12 @@ npm test                         # runs the automated server tests
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 [Sandeep Naysrania](https://github.com/Naysrania18). Free to use, modify and share.
+[MIT](LICENSE) © 2026 [Sandeep Kumar Naysrania](https://github.com/Naysrania18). Free to use, modify and share.
 
 ---
 
 <div align="center">
 
-**Built by [Sandeep Naysrania](https://github.com/Naysrania18). If you like it, ⭐ star it, 🍴 fork it, and share it.**
+**Built by [Sandeep Kumar Naysrania](https://github.com/Naysrania18). If you like it, ⭐ star it, 🍴 fork it, and share it.**
 
 </div>
