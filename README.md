@@ -17,6 +17,10 @@ Made by **[Sandeep Kumar Naysrania](https://github.com/Naysrania18)**
 
 ---
 
+<p align="center">
+  <img src="docs/screenshot-home.png" alt="CallCue landing page with the live talking-points overlay" width="800">
+</p>
+
 ## ✨ What it does
 
 1. You sign in and add your CV.
