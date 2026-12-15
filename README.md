@@ -49,6 +49,16 @@ Made by **[Sandeep Kumar Naysrania](https://github.com/Naysrania18)**
 
 All versions: [Releases page](https://github.com/Naysrania18/callcue-releases/releases).
 
+**🍎 Installing on a Mac**
+
+1. Download the `.dmg` (it works on both Intel and Apple Silicon Macs), open it, and drag **CallCue** into **Applications**.
+2. The app is not signed with a paid Apple developer certificate, so macOS may say it "cannot be opened". This is normal for free open-source apps. To open it anyway: in **Applications**, **right-click CallCue → Open → Open**. If that does not work, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+3. If macOS asks for permission to record the screen or system audio, allow it in **System Settings → Privacy & Security**. CallCue only uses it to hear the call, and never records video.
+4. Sign in, join your Google Meet or Teams call, and start.
+
+No installer needed? The **Chrome extension** also works on Mac. See [Chrome extension](#5-chrome-extension).
+
+
 **Want the source code?**
 
 - **ZIP:** click the green **Code** button at the top of this page, then **Download ZIP**.
